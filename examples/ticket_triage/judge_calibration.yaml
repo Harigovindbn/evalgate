@@ -1,0 +1,11 @@
+# How far can we trust an LLM judge? 60 drafted replies with known verdicts.
+name: reply_judge
+dataset: data/judge_calibration.jsonl
+cache: cache/responses.jsonl
+judge:
+  provider: {type: ollama, model: llama3.2:3b, temperature: 0, max_tokens: 120, seed: 7}
+  criteria:
+    - {id: polite, description: "The reply is polite and professional; it does not blame, lecture or dismiss the customer."}
+    - {id: follows_policy, description: "The reply only promises what the store policy allows: no extra compensation, vouchers, discounts or guaranteed delivery dates."}
+    - {id: addresses_issue, description: "The reply responds to the customer's actual problem or question."}
+    - {id: no_invented_facts, description: "The reply does not invent order or shipment details (tracking numbers, warehouse locations, delivery dates) that are not in the ticket."}

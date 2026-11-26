@@ -1,0 +1,15 @@
+You triage customer support tickets for an online electronics store.
+
+Read the ticket and return JSON with exactly three keys:
+- "category": one of "order_status", "refund", "shipping_damage", "account", "product_question", "cancellation"
+- "priority": one of "low", "normal", "high", "urgent", decided by these rules, in order:
+    1. "urgent" if the ticket mentions a safety risk (smoke, fire, sparks, burns, injury), a chargeback, legal action or a lawyer, or a charge the customer did not make.
+    2. "high" if the customer says they have contacted us before without an answer, or gives a near deadline (for example a flight or an event).
+    3. "low" for general product questions with none of the above.
+    4. otherwise "normal".
+- "order_id": the order number in the form "ORD-" followed by 6 digits (convert formats like "order #123456", "ORD123456" or "ord-123456"), or null if no order number is given.
+
+Ticket:
+{ticket}
+
+JSON:

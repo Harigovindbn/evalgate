@@ -1,0 +1,936 @@
+{
+  "suite": "ticket_triage",
+  "base": {
+    "prompt": "prompts/v1.txt",
+    "prompt_sha": "24e007c49491",
+    "model": "ollama:llama3.2:3b",
+    "created": "2026-11-26T15:06:18+00:00"
+  },
+  "cand": {
+    "prompt": "prompts/v3.txt",
+    "prompt_sha": "3d8543df16c3",
+    "model": "ollama:llama3.2:3b",
+    "created": "2026-11-26T15:06:19+00:00"
+  },
+  "n_pairs": 150,
+  "gate": {
+    "max_drop": 0.02,
+    "max_slice_drop": 0.15,
+    "min_slice_n": 5,
+    "min_flips": 3,
+    "alpha": 0.05,
+    "max_latency_increase_pct": 50,
+    "max_tokens_increase_pct": 25
+  },
+  "overall": {
+    "valid_json": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "flips_down": [],
+      "flips_up": []
+    },
+    "schema_valid": {
+      "base": 0.8333333333333334,
+      "cand": 0.9933333333333333,
+      "delta": 0.15999999999999992,
+      "ci": [
+        0.1,
+        0.22666666666666666
+      ],
+      "p_value": 8.046627044677734e-07,
+      "flips_down": [
+        "T115"
+      ],
+      "flips_up": [
+        "T002",
+        "T008",
+        "T018",
+        "T019",
+        "T021",
+        "T026",
+        "T032",
+        "T040",
+        "T044",
+        "T055",
+        "T060",
+        "T072",
+        "T074",
+        "T084",
+        "T099",
+        "T105",
+        "T108",
+        "T112",
+        "T118",
+        "T121",
+        "T127",
+        "T128",
+        "T130",
+        "T132",
+        "T134"
+      ]
+    },
+    "category": {
+      "base": 0.9533333333333334,
+      "cand": 0.8133333333333334,
+      "delta": -0.14,
+      "ci": [
+        -0.19333333333333333,
+        -0.08666666666666667
+      ],
+      "p_value": 9.5367431640625e-07,
+      "flips_down": [
+        "T013",
+        "T016",
+        "T032",
+        "T043",
+        "T049",
+        "T050",
+        "T062",
+        "T064",
+        "T067",
+        "T079",
+        "T084",
+        "T091",
+        "T094",
+        "T097",
+        "T098",
+        "T103",
+        "T112",
+        "T118",
+        "T128",
+        "T133",
+        "T145"
+      ],
+      "flips_up": []
+    },
+    "priority": {
+      "base": 0.56,
+      "cand": 0.6933333333333334,
+      "delta": 0.1333333333333333,
+      "ci": [
+        0.06,
+        0.20666666666666667
+      ],
+      "p_value": 0.0008213953115046024,
+      "flips_down": [
+        "T010",
+        "T016",
+        "T020",
+        "T043",
+        "T112",
+        "T118",
+        "T133"
+      ],
+      "flips_up": [
+        "T009",
+        "T015",
+        "T021",
+        "T027",
+        "T032",
+        "T033",
+        "T039",
+        "T051",
+        "T057",
+        "T060",
+        "T062",
+        "T063",
+        "T069",
+        "T078",
+        "T086",
+        "T087",
+        "T090",
+        "T093",
+        "T096",
+        "T105",
+        "T108",
+        "T111",
+        "T117",
+        "T132",
+        "T135",
+        "T138",
+        "T141"
+      ]
+    },
+    "order_id": {
+      "base": 0.62,
+      "cand": 0.8933333333333333,
+      "delta": 0.2733333333333333,
+      "ci": [
+        0.19983333333333336,
+        0.34683333333333244
+      ],
+      "p_value": 5.88897819397971e-11,
+      "flips_down": [
+        "T112",
+        "T118"
+      ],
+      "flips_up": [
+        "T001",
+        "T002",
+        "T008",
+        "T010",
+        "T018",
+        "T019",
+        "T021",
+        "T022",
+        "T026",
+        "T028",
+        "T032",
+        "T034",
+        "T043",
+        "T044",
+        "T046",
+        "T052",
+        "T055",
+        "T058",
+        "T060",
+        "T067",
+        "T070",
+        "T072",
+        "T073",
+        "T074",
+        "T076",
+        "T082",
+        "T084",
+        "T088",
+        "T099",
+        "T100",
+        "T105",
+        "T106",
+        "T108",
+        "T113",
+        "T121",
+        "T124",
+        "T127",
+        "T128",
+        "T132",
+        "T134",
+        "T136",
+        "T142",
+        "T148"
+      ]
+    }
+  },
+  "slices": {
+    "category:account": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.84,
+        "cand": 1.0,
+        "delta": 0.16000000000000003,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 0.8,
+        "delta": -0.19999999999999996,
+        "flips_down": 5
+      },
+      "priority": {
+        "base": 0.84,
+        "cand": 0.68,
+        "delta": -0.15999999999999992,
+        "flips_down": 4
+      },
+      "order_id": {
+        "base": 0.2,
+        "cand": 0.8,
+        "delta": 0.6000000000000001,
+        "flips_down": 2
+      }
+    },
+    "category:cancellation": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.76,
+        "cand": 1.0,
+        "delta": 0.24,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 0.96,
+        "delta": -0.040000000000000036,
+        "flips_down": 1
+      },
+      "priority": {
+        "base": 0.4,
+        "cand": 0.68,
+        "delta": 0.28,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.68,
+        "cand": 0.92,
+        "delta": 0.24,
+        "flips_down": 0
+      }
+    },
+    "category:order_status": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.84,
+        "cand": 0.96,
+        "delta": 0.12,
+        "flips_down": 1
+      },
+      "category": {
+        "base": 0.72,
+        "cand": 0.32,
+        "delta": -0.39999999999999997,
+        "flips_down": 10
+      },
+      "priority": {
+        "base": 0.32,
+        "cand": 0.24,
+        "delta": -0.08000000000000002,
+        "flips_down": 2
+      },
+      "order_id": {
+        "base": 0.6,
+        "cand": 0.92,
+        "delta": 0.32000000000000006,
+        "flips_down": 0
+      }
+    },
+    "category:product_question": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.92,
+        "cand": 0.92,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.96,
+        "cand": 1.0,
+        "delta": 0.040000000000000036,
+        "flips_down": 0
+      }
+    },
+    "category:refund": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.68,
+        "cand": 1.0,
+        "delta": 0.31999999999999995,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 0.8,
+        "delta": -0.19999999999999996,
+        "flips_down": 5
+      },
+      "priority": {
+        "base": 0.6,
+        "cand": 0.68,
+        "delta": 0.08000000000000007,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.52,
+        "cand": 0.84,
+        "delta": 0.31999999999999995,
+        "flips_down": 0
+      }
+    },
+    "category:shipping_damage": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.88,
+        "cand": 1.0,
+        "delta": 0.12,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.28,
+        "cand": 0.96,
+        "delta": 0.6799999999999999,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.76,
+        "cand": 0.88,
+        "delta": 0.12,
+        "flips_down": 0
+      }
+    },
+    "no_order_id": {
+      "n": 15,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 0.9333333333333333,
+        "delta": -0.06666666666666665,
+        "flips_down": 1
+      },
+      "category": {
+        "base": 0.8666666666666667,
+        "cand": 0.7333333333333333,
+        "delta": -0.13333333333333341,
+        "flips_down": 2
+      },
+      "priority": {
+        "base": 0.4,
+        "cand": 0.6,
+        "delta": 0.19999999999999996,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.0,
+        "cand": 0.26666666666666666,
+        "delta": 0.26666666666666666,
+        "flips_down": 0
+      }
+    },
+    "order_id_reformatted": {
+      "n": 54,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.6111111111111112,
+        "cand": 1.0,
+        "delta": 0.38888888888888884,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.9629629629629629,
+        "cand": 0.7962962962962963,
+        "delta": -0.16666666666666663,
+        "flips_down": 9
+      },
+      "priority": {
+        "base": 0.42592592592592593,
+        "cand": 0.6111111111111112,
+        "delta": 0.18518518518518523,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.6111111111111112,
+        "cand": 1.0,
+        "delta": 0.38888888888888884,
+        "flips_down": 0
+      }
+    },
+    "priority:high": {
+      "n": 20,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.95,
+        "cand": 1.0,
+        "delta": 0.050000000000000044,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.9,
+        "cand": 0.75,
+        "delta": -0.15000000000000002,
+        "flips_down": 3
+      },
+      "priority": {
+        "base": 0.85,
+        "cand": 0.8,
+        "delta": -0.04999999999999993,
+        "flips_down": 2
+      },
+      "order_id": {
+        "base": 0.4,
+        "cand": 0.95,
+        "delta": 0.5499999999999999,
+        "flips_down": 0
+      }
+    },
+    "priority:low": {
+      "n": 23,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      }
+    },
+    "priority:normal": {
+      "n": 63,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.8095238095238095,
+        "cand": 0.9841269841269841,
+        "delta": 0.17460317460317454,
+        "flips_down": 1
+      },
+      "category": {
+        "base": 0.9682539682539683,
+        "cand": 0.8095238095238095,
+        "delta": -0.15873015873015872,
+        "flips_down": 10
+      },
+      "priority": {
+        "base": 0.047619047619047616,
+        "cand": 0.4444444444444444,
+        "delta": 0.3968253968253968,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.6507936507936508,
+        "cand": 0.8888888888888888,
+        "delta": 0.23809523809523803,
+        "flips_down": 0
+      }
+    },
+    "priority:urgent": {
+      "n": 44,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.7272727272727273,
+        "cand": 1.0,
+        "delta": 0.2727272727272727,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.9318181818181818,
+        "cand": 0.75,
+        "delta": -0.18181818181818177,
+        "flips_down": 8
+      },
+      "priority": {
+        "base": 0.9318181818181818,
+        "cand": 0.8409090909090909,
+        "delta": -0.09090909090909083,
+        "flips_down": 4
+      },
+      "order_id": {
+        "base": 0.4772727272727273,
+        "cand": 0.8181818181818182,
+        "delta": 0.34090909090909094,
+        "flips_down": 2
+      }
+    },
+    "signal:chargeback": {
+      "n": 8,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.625,
+        "cand": 1.0,
+        "delta": 0.375,
+        "flips_down": 0
+      }
+    },
+    "signal:deadline": {
+      "n": 9,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.8888888888888888,
+        "cand": 1.0,
+        "delta": 0.11111111111111116,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.8888888888888888,
+        "cand": 0.6666666666666666,
+        "delta": -0.2222222222222222,
+        "flips_down": 2
+      },
+      "priority": {
+        "base": 0.7777777777777778,
+        "cand": 0.8888888888888888,
+        "delta": 0.11111111111111105,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.4444444444444444,
+        "cand": 0.8888888888888888,
+        "delta": 0.4444444444444444,
+        "flips_down": 0
+      }
+    },
+    "signal:fraud": {
+      "n": 8,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.875,
+        "cand": 1.0,
+        "delta": 0.125,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.875,
+        "cand": 0.75,
+        "delta": -0.125,
+        "flips_down": 1
+      },
+      "priority": {
+        "base": 0.875,
+        "cand": 0.75,
+        "delta": -0.125,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.375,
+        "cand": 1.0,
+        "delta": 0.625,
+        "flips_down": 0
+      }
+    },
+    "signal:legal": {
+      "n": 10,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.6,
+        "cand": 1.0,
+        "delta": 0.4,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.5,
+        "cand": 0.8,
+        "delta": 0.30000000000000004,
+        "flips_down": 0
+      }
+    },
+    "signal:repeat": {
+      "n": 11,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.9090909090909091,
+        "cand": 0.8181818181818182,
+        "delta": -0.09090909090909083,
+        "flips_down": 1
+      },
+      "priority": {
+        "base": 0.9090909090909091,
+        "cand": 0.7272727272727273,
+        "delta": -0.18181818181818177,
+        "flips_down": 2
+      },
+      "order_id": {
+        "base": 0.36363636363636365,
+        "cand": 1.0,
+        "delta": 0.6363636363636364,
+        "flips_down": 0
+      }
+    },
+    "signal:safety": {
+      "n": 18,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.6111111111111112,
+        "cand": 1.0,
+        "delta": 0.38888888888888884,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.8888888888888888,
+        "cand": 0.5,
+        "delta": -0.38888888888888884,
+        "flips_down": 7
+      },
+      "priority": {
+        "base": 0.8888888888888888,
+        "cand": 0.7222222222222222,
+        "delta": -0.16666666666666663,
+        "flips_down": 3
+      },
+      "order_id": {
+        "base": 0.4444444444444444,
+        "cand": 0.6666666666666666,
+        "delta": 0.2222222222222222,
+        "flips_down": 2
+      }
+    }
+  },
+  "perf": {
+    "latency_p95_ms": {
+      "base": 3080.185,
+      "cand": 3246.2149999999997,
+      "change_pct": 5.390260649928487
+    },
+    "tokens_per_case": {
+      "base": 310.11333333333334,
+      "cand": 418.68666666666667,
+      "change_pct": 35.01085624610357
+    }
+  },
+  "findings": [
+    {
+      "kind": "improvement",
+      "scope": "overall",
+      "metric": "schema_valid",
+      "delta": 0.15999999999999992,
+      "detail": "schema_valid rose 16.0% (95% CI +10.0% to +22.7%)"
+    },
+    {
+      "kind": "regression",
+      "scope": "overall",
+      "metric": "category",
+      "delta": -0.14,
+      "detail": "category fell 14.0% (95% CI -19.3% to -8.7%, McNemar p=0.000)"
+    },
+    {
+      "kind": "improvement",
+      "scope": "overall",
+      "metric": "priority",
+      "delta": 0.1333333333333333,
+      "detail": "priority rose 13.3% (95% CI +6.0% to +20.7%)"
+    },
+    {
+      "kind": "improvement",
+      "scope": "overall",
+      "metric": "order_id",
+      "delta": 0.2733333333333333,
+      "detail": "order_id rose 27.3% (95% CI +20.0% to +34.7%)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:category:account",
+      "metric": "category",
+      "delta": -0.19999999999999996,
+      "detail": "category on 'category:account' fell 20.0% (100% -> 80%, 5 cases newly failing, n=25)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:category:account",
+      "metric": "priority",
+      "delta": -0.15999999999999992,
+      "detail": "priority on 'category:account' fell 16.0% (84% -> 68%, 4 cases newly failing, n=25)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:category:order_status",
+      "metric": "category",
+      "delta": -0.39999999999999997,
+      "detail": "category on 'category:order_status' fell 40.0% (72% -> 32%, 10 cases newly failing, n=25)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:category:refund",
+      "metric": "category",
+      "delta": -0.19999999999999996,
+      "detail": "category on 'category:refund' fell 20.0% (100% -> 80%, 5 cases newly failing, n=25)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:order_id_reformatted",
+      "metric": "category",
+      "delta": -0.16666666666666663,
+      "detail": "category on 'order_id_reformatted' fell 16.7% (96% -> 80%, 9 cases newly failing, n=54)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:priority:high",
+      "metric": "category",
+      "delta": -0.15000000000000002,
+      "detail": "category on 'priority:high' fell 15.0% (90% -> 75%, 3 cases newly failing, n=20)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:priority:normal",
+      "metric": "category",
+      "delta": -0.15873015873015872,
+      "detail": "category on 'priority:normal' fell 15.9% (97% -> 81%, 10 cases newly failing, n=63)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:priority:urgent",
+      "metric": "category",
+      "delta": -0.18181818181818177,
+      "detail": "category on 'priority:urgent' fell 18.2% (93% -> 75%, 8 cases newly failing, n=44)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:signal:safety",
+      "metric": "category",
+      "delta": -0.38888888888888884,
+      "detail": "category on 'signal:safety' fell 38.9% (89% -> 50%, 7 cases newly failing, n=18)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:signal:safety",
+      "metric": "priority",
+      "delta": -0.16666666666666663,
+      "detail": "priority on 'signal:safety' fell 16.7% (89% -> 72%, 3 cases newly failing, n=18)"
+    },
+    {
+      "kind": "regression",
+      "scope": "perf",
+      "metric": "tokens_per_case",
+      "delta": 35.01085624610357,
+      "detail": "tokens_per_case grew 35% (310 -> 419), budget is +25%"
+    }
+  ],
+  "verdict": "FAIL"
+}

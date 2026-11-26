@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalgate"
+version = "0.1.0"
+description = "Catch LLM prompt and model regressions before they ship: golden datasets, slice-level checks, calibrated LLM judges and a CI gate."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6", "jsonschema>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+evalgate = "evalgate.cli:main"
+
+[tool.setuptools]
+packages = ["evalgate"]
+
+[tool.ruff]
+line-length = 130

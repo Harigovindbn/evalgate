@@ -1,0 +1,794 @@
+{
+  "suite": "ticket_triage",
+  "base": {
+    "prompt": "prompts/v1.txt",
+    "prompt_sha": "24e007c49491",
+    "model": "ollama:llama3.2:3b",
+    "created": "2026-11-26T15:06:28+00:00"
+  },
+  "cand": {
+    "prompt": "prompts/v5.txt",
+    "prompt_sha": "807e6b9c61cb",
+    "model": "ollama:llama3.2:3b",
+    "created": "2026-11-26T15:14:28+00:00"
+  },
+  "n_pairs": 150,
+  "gate": {
+    "max_drop": 0.02,
+    "max_slice_drop": 0.15,
+    "min_slice_n": 5,
+    "min_flips": 3,
+    "alpha": 0.05,
+    "max_latency_increase_pct": 50,
+    "max_tokens_increase_pct": 25
+  },
+  "overall": {
+    "valid_json": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "flips_down": [],
+      "flips_up": []
+    },
+    "schema_valid": {
+      "base": 0.8333333333333334,
+      "cand": 0.8733333333333333,
+      "delta": 0.039999999999999925,
+      "ci": [
+        -0.013333333333333334,
+        0.1
+      ],
+      "p_value": 0.237884521484375,
+      "flips_down": [
+        "T028",
+        "T046",
+        "T051",
+        "T087",
+        "T106",
+        "T129"
+      ],
+      "flips_up": [
+        "T002",
+        "T008",
+        "T018",
+        "T021",
+        "T026",
+        "T060",
+        "T072",
+        "T074",
+        "T099",
+        "T118",
+        "T121",
+        "T130"
+      ]
+    },
+    "category": {
+      "base": 0.9533333333333334,
+      "cand": 0.9533333333333334,
+      "delta": 0.0,
+      "ci": [
+        -0.03333333333333333,
+        0.03333333333333333
+      ],
+      "p_value": 1.0,
+      "flips_down": [
+        "T008",
+        "T044",
+        "T128"
+      ],
+      "flips_up": [
+        "T001",
+        "T073",
+        "T121"
+      ]
+    },
+    "priority": {
+      "base": 0.56,
+      "cand": 0.64,
+      "delta": 0.07999999999999996,
+      "ci": [
+        0.03333333333333333,
+        0.13333333333333333
+      ],
+      "p_value": 0.004180908203125,
+      "flips_down": [
+        "T064",
+        "T133"
+      ],
+      "flips_up": [
+        "T001",
+        "T004",
+        "T025",
+        "T028",
+        "T032",
+        "T033",
+        "T051",
+        "T062",
+        "T073",
+        "T078",
+        "T102",
+        "T105",
+        "T108",
+        "T132"
+      ]
+    },
+    "order_id": {
+      "base": 0.62,
+      "cand": 0.7466666666666667,
+      "delta": 0.1266666666666667,
+      "ci": [
+        0.0665,
+        0.19333333333333333
+      ],
+      "p_value": 0.000310748815536499,
+      "flips_down": [
+        "T051",
+        "T087",
+        "T118",
+        "T129"
+      ],
+      "flips_up": [
+        "T002",
+        "T008",
+        "T010",
+        "T016",
+        "T018",
+        "T021",
+        "T022",
+        "T026",
+        "T028",
+        "T046",
+        "T060",
+        "T064",
+        "T072",
+        "T074",
+        "T076",
+        "T088",
+        "T094",
+        "T099",
+        "T100",
+        "T106",
+        "T113",
+        "T121",
+        "T148"
+      ]
+    }
+  },
+  "slices": {
+    "category:account": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.84,
+        "cand": 0.8,
+        "delta": -0.039999999999999925,
+        "flips_down": 3
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.84,
+        "cand": 0.88,
+        "delta": 0.040000000000000036,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.2,
+        "cand": 0.64,
+        "delta": 0.44,
+        "flips_down": 1
+      }
+    },
+    "category:cancellation": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.76,
+        "cand": 0.88,
+        "delta": 0.12,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.4,
+        "cand": 0.56,
+        "delta": 0.16000000000000003,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.68,
+        "cand": 0.8,
+        "delta": 0.12,
+        "flips_down": 0
+      }
+    },
+    "category:order_status": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.84,
+        "cand": 0.88,
+        "delta": 0.040000000000000036,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.72,
+        "cand": 0.84,
+        "delta": 0.12,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.32,
+        "cand": 0.4,
+        "delta": 0.08000000000000002,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.6,
+        "cand": 0.64,
+        "delta": 0.040000000000000036,
+        "flips_down": 0
+      }
+    },
+    "category:product_question": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.92,
+        "cand": 0.92,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.96,
+        "cand": 1.0,
+        "delta": 0.040000000000000036,
+        "flips_down": 0
+      }
+    },
+    "category:refund": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.68,
+        "cand": 0.84,
+        "delta": 0.15999999999999992,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 0.88,
+        "delta": -0.12,
+        "flips_down": 3
+      },
+      "priority": {
+        "base": 0.6,
+        "cand": 0.68,
+        "delta": 0.08000000000000007,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.52,
+        "cand": 0.68,
+        "delta": 0.16000000000000003,
+        "flips_down": 0
+      }
+    },
+    "category:shipping_damage": {
+      "n": 25,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.88,
+        "cand": 0.84,
+        "delta": -0.040000000000000036,
+        "flips_down": 3
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.28,
+        "cand": 0.4,
+        "delta": 0.12,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.76,
+        "cand": 0.72,
+        "delta": -0.040000000000000036,
+        "flips_down": 3
+      }
+    },
+    "no_order_id": {
+      "n": 15,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.8666666666666667,
+        "cand": 1.0,
+        "delta": 0.1333333333333333,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.4,
+        "cand": 0.5333333333333333,
+        "delta": 0.1333333333333333,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.0,
+        "cand": 0.0,
+        "delta": 0.0,
+        "flips_down": 0
+      }
+    },
+    "order_id_reformatted": {
+      "n": 54,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.6111111111111112,
+        "cand": 0.7407407407407407,
+        "delta": 0.12962962962962954,
+        "flips_down": 3
+      },
+      "category": {
+        "base": 0.9629629629629629,
+        "cand": 0.9259259259259259,
+        "delta": -0.03703703703703698,
+        "flips_down": 3
+      },
+      "priority": {
+        "base": 0.42592592592592593,
+        "cand": 0.5,
+        "delta": 0.07407407407407407,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.6111111111111112,
+        "cand": 0.7407407407407407,
+        "delta": 0.12962962962962954,
+        "flips_down": 3
+      }
+    },
+    "priority:high": {
+      "n": 20,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.95,
+        "cand": 0.9,
+        "delta": -0.04999999999999993,
+        "flips_down": 1
+      },
+      "category": {
+        "base": 0.9,
+        "cand": 0.95,
+        "delta": 0.04999999999999993,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.85,
+        "cand": 1.0,
+        "delta": 0.15000000000000002,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.4,
+        "cand": 0.65,
+        "delta": 0.25,
+        "flips_down": 0
+      }
+    },
+    "priority:low": {
+      "n": 23,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      }
+    },
+    "priority:normal": {
+      "n": 63,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.8095238095238095,
+        "cand": 0.8412698412698413,
+        "delta": 0.031746031746031744,
+        "flips_down": 4
+      },
+      "category": {
+        "base": 0.9682539682539683,
+        "cand": 0.9841269841269841,
+        "delta": 0.015873015873015817,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.047619047619047616,
+        "cand": 0.19047619047619047,
+        "delta": 0.14285714285714285,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.6507936507936508,
+        "cand": 0.7619047619047619,
+        "delta": 0.11111111111111105,
+        "flips_down": 2
+      }
+    },
+    "priority:urgent": {
+      "n": 44,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.7272727272727273,
+        "cand": 0.8409090909090909,
+        "delta": 0.11363636363636365,
+        "flips_down": 1
+      },
+      "category": {
+        "base": 0.9318181818181818,
+        "cand": 0.8863636363636364,
+        "delta": -0.045454545454545414,
+        "flips_down": 3
+      },
+      "priority": {
+        "base": 0.9318181818181818,
+        "cand": 0.9318181818181818,
+        "delta": 0.0,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.4772727272727273,
+        "cand": 0.6363636363636364,
+        "delta": 0.15909090909090906,
+        "flips_down": 2
+      }
+    },
+    "signal:chargeback": {
+      "n": 8,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.625,
+        "cand": 0.75,
+        "delta": 0.125,
+        "flips_down": 0
+      }
+    },
+    "signal:deadline": {
+      "n": 9,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.8888888888888888,
+        "cand": 0.8888888888888888,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.8888888888888888,
+        "cand": 0.8888888888888888,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.7777777777777778,
+        "cand": 1.0,
+        "delta": 0.2222222222222222,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.4444444444444444,
+        "cand": 0.4444444444444444,
+        "delta": 0.0,
+        "flips_down": 0
+      }
+    },
+    "signal:fraud": {
+      "n": 8,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.875,
+        "cand": 0.875,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 0.875,
+        "cand": 1.0,
+        "delta": 0.125,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.875,
+        "cand": 1.0,
+        "delta": 0.125,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.375,
+        "cand": 0.375,
+        "delta": 0.0,
+        "flips_down": 0
+      }
+    },
+    "signal:legal": {
+      "n": 10,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.6,
+        "cand": 0.9,
+        "delta": 0.30000000000000004,
+        "flips_down": 0
+      },
+      "category": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.5,
+        "cand": 0.7,
+        "delta": 0.19999999999999996,
+        "flips_down": 0
+      }
+    },
+    "signal:repeat": {
+      "n": 11,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 1.0,
+        "cand": 0.9090909090909091,
+        "delta": -0.09090909090909094,
+        "flips_down": 1
+      },
+      "category": {
+        "base": 0.9090909090909091,
+        "cand": 1.0,
+        "delta": 0.09090909090909094,
+        "flips_down": 0
+      },
+      "priority": {
+        "base": 0.9090909090909091,
+        "cand": 1.0,
+        "delta": 0.09090909090909094,
+        "flips_down": 0
+      },
+      "order_id": {
+        "base": 0.36363636363636365,
+        "cand": 0.8181818181818182,
+        "delta": 0.4545454545454546,
+        "flips_down": 0
+      }
+    },
+    "signal:safety": {
+      "n": 18,
+      "valid_json": {
+        "base": 1.0,
+        "cand": 1.0,
+        "delta": 0.0,
+        "flips_down": 0
+      },
+      "schema_valid": {
+        "base": 0.6111111111111112,
+        "cand": 0.7222222222222222,
+        "delta": 0.11111111111111105,
+        "flips_down": 1
+      },
+      "category": {
+        "base": 0.8888888888888888,
+        "cand": 0.7222222222222222,
+        "delta": -0.16666666666666663,
+        "flips_down": 3
+      },
+      "priority": {
+        "base": 0.8888888888888888,
+        "cand": 0.8333333333333334,
+        "delta": -0.05555555555555547,
+        "flips_down": 1
+      },
+      "order_id": {
+        "base": 0.4444444444444444,
+        "cand": 0.6666666666666666,
+        "delta": 0.2222222222222222,
+        "flips_down": 2
+      }
+    }
+  },
+  "perf": {
+    "latency_p95_ms": {
+      "base": 3080.185,
+      "cand": 3482.728720002342,
+      "change_pct": 13.068816321173635
+    },
+    "tokens_per_case": {
+      "base": 310.11333333333334,
+      "cand": 347.84,
+      "change_pct": 12.165444891115063
+    }
+  },
+  "findings": [
+    {
+      "kind": "improvement",
+      "scope": "overall",
+      "metric": "priority",
+      "delta": 0.07999999999999996,
+      "detail": "priority rose 8.0% (95% CI +3.3% to +13.3%)"
+    },
+    {
+      "kind": "improvement",
+      "scope": "overall",
+      "metric": "order_id",
+      "delta": 0.1266666666666667,
+      "detail": "order_id rose 12.7% (95% CI +6.7% to +19.3%)"
+    },
+    {
+      "kind": "regression",
+      "scope": "slice:signal:safety",
+      "metric": "category",
+      "delta": -0.16666666666666663,
+      "detail": "category on 'signal:safety' fell 16.7% (89% -> 72%, 3 cases newly failing, n=18)"
+    }
+  ],
+  "verdict": "FAIL"
+}

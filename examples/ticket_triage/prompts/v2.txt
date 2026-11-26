@@ -1,0 +1,4 @@
+Classify this support ticket. Return JSON with "category" (order_status, refund, shipping_damage, account, product_question or cancellation), "priority" (low, normal, high or urgent) and "order_id" (or null).
+
+Ticket:
+{ticket}

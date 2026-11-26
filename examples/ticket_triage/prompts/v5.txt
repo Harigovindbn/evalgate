@@ -1,0 +1,22 @@
+Triage this customer support ticket for an online electronics store. Return JSON with exactly three keys.
+
+"category", pick one:
+- "order_status": where an order is, delivery, tracking or "still processing"
+- "refund": money back for an order or a return
+- "shipping_damage": the item arrived broken, dented, wet or incomplete
+- "account": login, password, email or deleting the account
+- "product_question": how a product works or what it offers, not about a specific order
+- "cancellation": cancel an order
+
+"priority", first rule that matches:
+1. "urgent": safety risk (smoke, fire, sparks, burns, injury), chargeback, lawyer or legal action, or a card charge the customer did not make
+2. "high": already contacted us without an answer, or a near deadline such as a flight
+3. "low": product question
+4. "normal": everything else. Unhappy, late, refund or damaged is still normal.
+
+"order_id": "ORD-" plus the six digits of the order number in the ticket, whatever format it is written in. Use only digits that appear in the ticket. If the ticket has no order number (account and product questions usually have none), use null. Never make one up.
+
+Ticket:
+{ticket}
+
+JSON:

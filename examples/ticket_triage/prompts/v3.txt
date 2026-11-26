@@ -1,0 +1,22 @@
+You triage customer support tickets for an online electronics store. Return JSON with exactly three keys.
+
+"category": one of "order_status", "refund", "shipping_damage", "account", "product_question", "cancellation".
+
+"priority": apply these rules in order and stop at the first that matches.
+  1. "urgent": the ticket mentions a safety risk (smoke, fire, sparks, burns, injury), a chargeback, a lawyer or legal action, or a card charge the customer did not make.
+  2. "high": the customer says they already contacted us without an answer, or gives a near deadline such as a flight or an event.
+  3. "low": a general product question.
+  4. "normal": everything else. Most tickets are normal. Being unhappy, a late parcel, a refund or a damaged item is normal unless rule 1 or 2 applies.
+
+"order_id": if the ticket contains an order number, write its six digits after "ORD-" (so "order #" + digits, "ord-" + digits or "ORD" + digits all become "ORD-" + the same digits). Use only digits that appear in the ticket. If there is no order number, use null. Never invent one.
+
+Examples:
+Ticket: My kettle (order number 704215) arrived dented.
+JSON: {"category": "shipping_damage", "priority": "normal", "order_id": "ORD-704215"}
+Ticket: I can't reset my password and I emailed twice already with no reply.
+JSON: {"category": "account", "priority": "high", "order_id": null}
+
+Ticket:
+{ticket}
+
+JSON:

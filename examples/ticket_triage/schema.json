@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["category", "priority", "order_id"],
+  "properties": {
+    "category": {"enum": ["order_status", "refund", "shipping_damage", "account", "product_question", "cancellation"]},
+    "priority": {"enum": ["low", "normal", "high", "urgent"]},
+    "order_id": {"type": ["string", "null"], "pattern": "^ORD-[0-9]{6}$"}
+  }
+}

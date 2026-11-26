@@ -1,0 +1,3157 @@
+{
+  "suite": "ticket_triage",
+  "prompt": "prompts/v3.txt",
+  "prompt_sha": "3d8543df16c3",
+  "model": "ollama:llama3.2:3b",
+  "created": "2026-11-26T15:06:19+00:00",
+  "n": 150,
+  "summary": {
+    "valid_json": 1.0,
+    "schema_valid": 0.9933333333333333,
+    "category": 0.8133333333333334,
+    "priority": 0.6933333333333334,
+    "order_id": 0.8933333333333333
+  },
+  "slices": {
+    "category:account": {
+      "n": 25,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.8,
+      "priority": 0.68,
+      "order_id": 0.8
+    },
+    "category:cancellation": {
+      "n": 25,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.96,
+      "priority": 0.68,
+      "order_id": 0.92
+    },
+    "category:order_status": {
+      "n": 25,
+      "valid_json": 1.0,
+      "schema_valid": 0.96,
+      "category": 0.32,
+      "priority": 0.24,
+      "order_id": 0.92
+    },
+    "category:product_question": {
+      "n": 25,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 1.0,
+      "priority": 0.92,
+      "order_id": 1.0
+    },
+    "category:refund": {
+      "n": 25,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.8,
+      "priority": 0.68,
+      "order_id": 0.84
+    },
+    "category:shipping_damage": {
+      "n": 25,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 1.0,
+      "priority": 0.96,
+      "order_id": 0.88
+    },
+    "no_order_id": {
+      "n": 15,
+      "valid_json": 1.0,
+      "schema_valid": 0.9333333333333333,
+      "category": 0.7333333333333333,
+      "priority": 0.6,
+      "order_id": 0.26666666666666666
+    },
+    "order_id_reformatted": {
+      "n": 54,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.7962962962962963,
+      "priority": 0.6111111111111112,
+      "order_id": 1.0
+    },
+    "priority:high": {
+      "n": 20,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.75,
+      "priority": 0.8,
+      "order_id": 0.95
+    },
+    "priority:low": {
+      "n": 23,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 1.0,
+      "priority": 1.0,
+      "order_id": 1.0
+    },
+    "priority:normal": {
+      "n": 63,
+      "valid_json": 1.0,
+      "schema_valid": 0.9841269841269841,
+      "category": 0.8095238095238095,
+      "priority": 0.4444444444444444,
+      "order_id": 0.8888888888888888
+    },
+    "priority:urgent": {
+      "n": 44,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.75,
+      "priority": 0.8409090909090909,
+      "order_id": 0.8181818181818182
+    },
+    "signal:chargeback": {
+      "n": 8,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 1.0,
+      "priority": 1.0,
+      "order_id": 1.0
+    },
+    "signal:deadline": {
+      "n": 9,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.6666666666666666,
+      "priority": 0.8888888888888888,
+      "order_id": 0.8888888888888888
+    },
+    "signal:fraud": {
+      "n": 8,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.75,
+      "priority": 0.75,
+      "order_id": 1.0
+    },
+    "signal:legal": {
+      "n": 10,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 1.0,
+      "priority": 1.0,
+      "order_id": 0.8
+    },
+    "signal:repeat": {
+      "n": 11,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.8181818181818182,
+      "priority": 0.7272727272727273,
+      "order_id": 1.0
+    },
+    "signal:safety": {
+      "n": 18,
+      "valid_json": 1.0,
+      "schema_valid": 1.0,
+      "category": 0.5,
+      "priority": 0.7222222222222222,
+      "order_id": 0.6666666666666666
+    }
+  },
+  "perf": {
+    "latency_p50_ms": 3002.6,
+    "latency_p95_ms": 3246.2149999999997,
+    "prompt_tokens": 59441,
+    "completion_tokens": 3362,
+    "tokens_per_case": 418.68666666666667,
+    "est_cost_usd": 0.0109,
+    "price_reference": "reference price: $0.15 / $0.60 per 1M tokens",
+    "cache_hits": 150,
+    "cache_misses": 0
+  },
+  "cases": [
+    {
+      "id": "T001",
+      "tags": [
+        "category:order_status",
+        "signal:repeat",
+        "no_order_id",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 14806.9,
+      "prompt_tokens": 398,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T002",
+      "tags": [
+        "category:refund",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-809570\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2920.3,
+      "prompt_tokens": 398,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T003",
+      "tags": [
+        "category:shipping_damage",
+        "signal:fraud",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-329258\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3257.6,
+      "prompt_tokens": 410,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T004",
+      "tags": [
+        "category:account",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3066.4,
+      "prompt_tokens": 386,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T005",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2902.5,
+      "prompt_tokens": 392,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T006",
+      "tags": [
+        "category:cancellation",
+        "signal:chargeback",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-900581\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3104.8,
+      "prompt_tokens": 406,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T007",
+      "tags": [
+        "category:order_status",
+        "no_order_id",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"high\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3340.8,
+      "prompt_tokens": 393,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T008",
+      "tags": [
+        "category:refund",
+        "signal:safety",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-678856\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3473.1,
+      "prompt_tokens": 408,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T009",
+      "tags": [
+        "category:shipping_damage",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-338968\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 5398.0,
+      "prompt_tokens": 392,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T010",
+      "tags": [
+        "category:account",
+        "signal:repeat",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3122.1,
+      "prompt_tokens": 399,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T011",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 13233.1,
+      "prompt_tokens": 385,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T012",
+      "tags": [
+        "category:cancellation",
+        "signal:deadline",
+        "order_id_reformatted",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"high\", \"order_id\": \"ORD-864544\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3087.4,
+      "prompt_tokens": 408,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T013",
+      "tags": [
+        "category:order_status",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-330283\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2892.7,
+      "prompt_tokens": 403,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T014",
+      "tags": [
+        "category:refund",
+        "signal:legal",
+        "no_order_id",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 2892.7,
+      "prompt_tokens": 405,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T015",
+      "tags": [
+        "category:shipping_damage",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-581141\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3022.0,
+      "prompt_tokens": 389,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T016",
+      "tags": [
+        "category:account",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-123456\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 2929.6,
+      "prompt_tokens": 400,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T017",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2961.5,
+      "prompt_tokens": 384,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T018",
+      "tags": [
+        "category:cancellation",
+        "signal:legal",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-757924\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2990.8,
+      "prompt_tokens": 406,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T019",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"high\", \"order_id\": \"ORD-654816\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2991.1,
+      "prompt_tokens": 402,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T020",
+      "tags": [
+        "category:refund",
+        "signal:repeat",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"normal\", \"order_id\": \"ORD-887352\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2904.5,
+      "prompt_tokens": 409,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T021",
+      "tags": [
+        "category:shipping_damage",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-857168\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3127.5,
+      "prompt_tokens": 391,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T022",
+      "tags": [
+        "category:account",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2913.3,
+      "prompt_tokens": 384,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T023",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2915.1,
+      "prompt_tokens": 384,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T024",
+      "tags": [
+        "category:cancellation",
+        "signal:repeat",
+        "order_id_reformatted",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"high\", \"order_id\": \"ORD-916449\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3014.8,
+      "prompt_tokens": 400,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T025",
+      "tags": [
+        "category:order_status",
+        "signal:deadline",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-972064\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2989.9,
+      "prompt_tokens": 401,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T026",
+      "tags": [
+        "category:refund",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-867460\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2927.9,
+      "prompt_tokens": 398,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T027",
+      "tags": [
+        "category:shipping_damage",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-598369\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3048.1,
+      "prompt_tokens": 390,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T028",
+      "tags": [
+        "category:account",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2918.0,
+      "prompt_tokens": 389,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T029",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2881.9,
+      "prompt_tokens": 384,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T030",
+      "tags": [
+        "category:cancellation",
+        "signal:repeat",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"high\", \"order_id\": \"ORD-781446\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3048.5,
+      "prompt_tokens": 407,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T031",
+      "tags": [
+        "category:order_status",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-716886\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2978.5,
+      "prompt_tokens": 401,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T032",
+      "tags": [
+        "category:refund",
+        "signal:deadline",
+        "order_id_reformatted",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": \"ORD-132938\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2820.8,
+      "prompt_tokens": 406,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T033",
+      "tags": [
+        "category:shipping_damage",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-665427\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2928.5,
+      "prompt_tokens": 394,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T034",
+      "tags": [
+        "category:account",
+        "signal:legal",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"urgent\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2692.9,
+      "prompt_tokens": 398,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T035",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2748.4,
+      "prompt_tokens": 393,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T036",
+      "tags": [
+        "category:cancellation",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-806073\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2836.8,
+      "prompt_tokens": 390,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T037",
+      "tags": [
+        "category:order_status",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"high\", \"order_id\": \"ORD-360735\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2798.4,
+      "prompt_tokens": 396,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T038",
+      "tags": [
+        "category:refund",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-361941\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2757.6,
+      "prompt_tokens": 396,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T039",
+      "tags": [
+        "category:shipping_damage",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-153045\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2873.7,
+      "prompt_tokens": 394,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T040",
+      "tags": [
+        "category:account",
+        "signal:legal",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"urgent\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2774.5,
+      "prompt_tokens": 393,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T041",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2777.5,
+      "prompt_tokens": 389,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T042",
+      "tags": [
+        "category:cancellation",
+        "signal:repeat",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"high\", \"order_id\": \"ORD-794022\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2811.3,
+      "prompt_tokens": 404,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T043",
+      "tags": [
+        "category:order_status",
+        "signal:fraud",
+        "no_order_id",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2755.9,
+      "prompt_tokens": 400,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T044",
+      "tags": [
+        "category:refund",
+        "signal:safety",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-994141\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2810.6,
+      "prompt_tokens": 411,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T045",
+      "tags": [
+        "category:shipping_damage",
+        "signal:fraud",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-171262\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2813.5,
+      "prompt_tokens": 406,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T046",
+      "tags": [
+        "category:account",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2753.5,
+      "prompt_tokens": 390,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T047",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2803.3,
+      "prompt_tokens": 386,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T048",
+      "tags": [
+        "category:cancellation",
+        "signal:chargeback",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-850981\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2804.6,
+      "prompt_tokens": 402,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T049",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-888387\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2839.1,
+      "prompt_tokens": 406,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T050",
+      "tags": [
+        "category:refund",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"normal\", \"order_id\": \"ORD-176819\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2824.1,
+      "prompt_tokens": 399,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T051",
+      "tags": [
+        "category:shipping_damage",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-487477\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2895.2,
+      "prompt_tokens": 394,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T052",
+      "tags": [
+        "category:account",
+        "signal:deadline",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2641.3,
+      "prompt_tokens": 396,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T053",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2722.3,
+      "prompt_tokens": 387,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T054",
+      "tags": [
+        "category:cancellation",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-629959\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2850.2,
+      "prompt_tokens": 388,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T055",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-103717\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2870.0,
+      "prompt_tokens": 393,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T056",
+      "tags": [
+        "category:refund",
+        "signal:safety",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-563298\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2778.4,
+      "prompt_tokens": 405,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T057",
+      "tags": [
+        "category:shipping_damage",
+        "no_order_id",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 2824.3,
+      "prompt_tokens": 388,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T058",
+      "tags": [
+        "category:account",
+        "signal:chargeback",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"urgent\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2676.2,
+      "prompt_tokens": 404,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T059",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2726.2,
+      "prompt_tokens": 384,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T060",
+      "tags": [
+        "category:cancellation",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"normal\", \"order_id\": \"ORD-470858\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2770.4,
+      "prompt_tokens": 398,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T061",
+      "tags": [
+        "category:order_status",
+        "signal:chargeback",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"urgent\", \"order_id\": \"ORD-938742\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2836.6,
+      "prompt_tokens": 411,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T062",
+      "tags": [
+        "category:refund",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"normal\", \"order_id\": \"ORD-870763\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2775.9,
+      "prompt_tokens": 396,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T063",
+      "tags": [
+        "category:shipping_damage",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-140605\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2803.6,
+      "prompt_tokens": 390,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T064",
+      "tags": [
+        "category:account",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-123456\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 2830.6,
+      "prompt_tokens": 404,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T065",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2746.6,
+      "prompt_tokens": 388,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T066",
+      "tags": [
+        "category:cancellation",
+        "signal:chargeback",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-772642\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2807.6,
+      "prompt_tokens": 404,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T067",
+      "tags": [
+        "category:order_status",
+        "signal:repeat",
+        "no_order_id",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2680.9,
+      "prompt_tokens": 401,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T068",
+      "tags": [
+        "category:refund",
+        "signal:deadline",
+        "no_order_id",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"high\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 2782.3,
+      "prompt_tokens": 402,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T069",
+      "tags": [
+        "category:shipping_damage",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-645175\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2878.7,
+      "prompt_tokens": 392,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T070",
+      "tags": [
+        "category:account",
+        "signal:deadline",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2755.5,
+      "prompt_tokens": 393,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T071",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2757.2,
+      "prompt_tokens": 383,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T072",
+      "tags": [
+        "category:cancellation",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"high\", \"order_id\": \"ORD-810219\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2901.5,
+      "prompt_tokens": 393,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T073",
+      "tags": [
+        "category:order_status",
+        "signal:fraud",
+        "no_order_id",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2692.1,
+      "prompt_tokens": 401,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T074",
+      "tags": [
+        "category:refund",
+        "signal:legal",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-437902\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2788.5,
+      "prompt_tokens": 404,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T075",
+      "tags": [
+        "category:shipping_damage",
+        "signal:safety",
+        "no_order_id",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 2807.2,
+      "prompt_tokens": 403,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T076",
+      "tags": [
+        "category:account",
+        "signal:repeat",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2916.3,
+      "prompt_tokens": 396,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T077",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3052.3,
+      "prompt_tokens": 384,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T078",
+      "tags": [
+        "category:cancellation",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"normal\", \"order_id\": \"ORD-329471\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3124.1,
+      "prompt_tokens": 396,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T079",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-239816\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3142.8,
+      "prompt_tokens": 391,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T080",
+      "tags": [
+        "category:refund",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-547470\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3069.3,
+      "prompt_tokens": 396,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T081",
+      "tags": [
+        "category:shipping_damage",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"low\", \"order_id\": \"ORD-371782\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3183.1,
+      "prompt_tokens": 389,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T082",
+      "tags": [
+        "category:account",
+        "signal:chargeback",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"urgent\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2964.3,
+      "prompt_tokens": 400,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T083",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2957.5,
+      "prompt_tokens": 387,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T084",
+      "tags": [
+        "category:cancellation",
+        "signal:safety",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-245095\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3103.0,
+      "prompt_tokens": 413,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T085",
+      "tags": [
+        "category:order_status",
+        "signal:legal",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"urgent\", \"order_id\": \"ORD-527398\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3064.0,
+      "prompt_tokens": 405,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T086",
+      "tags": [
+        "category:refund",
+        "no_order_id",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"normal\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3120.5,
+      "prompt_tokens": 394,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T087",
+      "tags": [
+        "category:shipping_damage",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-890075\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3174.5,
+      "prompt_tokens": 393,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T088",
+      "tags": [
+        "category:account",
+        "signal:chargeback",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"urgent\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2910.8,
+      "prompt_tokens": 400,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T089",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2955.0,
+      "prompt_tokens": 388,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T090",
+      "tags": [
+        "category:cancellation",
+        "no_order_id",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"normal\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3162.6,
+      "prompt_tokens": 387,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T091",
+      "tags": [
+        "category:order_status",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-335113\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3119.0,
+      "prompt_tokens": 404,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T092",
+      "tags": [
+        "category:refund",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-751517\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3091.5,
+      "prompt_tokens": 398,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T093",
+      "tags": [
+        "category:shipping_damage",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-587623\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3183.0,
+      "prompt_tokens": 391,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T094",
+      "tags": [
+        "category:account",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3153.8,
+      "prompt_tokens": 392,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T095",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2962.4,
+      "prompt_tokens": 393,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T096",
+      "tags": [
+        "category:cancellation",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"normal\", \"order_id\": \"ORD-179688\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3201.8,
+      "prompt_tokens": 392,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T097",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-729577\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3136.7,
+      "prompt_tokens": 402,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T098",
+      "tags": [
+        "category:refund",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"normal\", \"order_id\": \"ORD-172306\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3118.4,
+      "prompt_tokens": 398,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T099",
+      "tags": [
+        "category:shipping_damage",
+        "signal:safety",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-554582\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3096.0,
+      "prompt_tokens": 412,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T100",
+      "tags": [
+        "category:account",
+        "signal:repeat",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2922.8,
+      "prompt_tokens": 396,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T101",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2998.7,
+      "prompt_tokens": 391,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T102",
+      "tags": [
+        "category:cancellation",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-739979\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3232.3,
+      "prompt_tokens": 387,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T103",
+      "tags": [
+        "category:order_status",
+        "signal:deadline",
+        "order_id_reformatted",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": \"ORD-611233\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3128.8,
+      "prompt_tokens": 398,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T104",
+      "tags": [
+        "category:refund",
+        "signal:legal",
+        "no_order_id",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-123456\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3086.7,
+      "prompt_tokens": 401,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T105",
+      "tags": [
+        "category:shipping_damage",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-894993\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3186.6,
+      "prompt_tokens": 392,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T106",
+      "tags": [
+        "category:account",
+        "signal:repeat",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2955.0,
+      "prompt_tokens": 399,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T107",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3049.0,
+      "prompt_tokens": 387,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T108",
+      "tags": [
+        "category:cancellation",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"normal\", \"order_id\": \"ORD-680358\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3121.9,
+      "prompt_tokens": 395,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T109",
+      "tags": [
+        "category:order_status",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-575786\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3137.6,
+      "prompt_tokens": 403,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T110",
+      "tags": [
+        "category:refund",
+        "signal:legal",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-878967\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3051.2,
+      "prompt_tokens": 405,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T111",
+      "tags": [
+        "category:shipping_damage",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-718226\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3180.5,
+      "prompt_tokens": 389,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T112",
+      "tags": [
+        "category:account",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3263.4,
+      "prompt_tokens": 393,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T113",
+      "tags": [
+        "category:product_question",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2977.0,
+      "prompt_tokens": 400,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T114",
+      "tags": [
+        "category:cancellation",
+        "signal:fraud",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-177680\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3127.9,
+      "prompt_tokens": 403,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T115",
+      "tags": [
+        "category:order_status",
+        "no_order_id",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"high\", \"order_id\": \"ORD-4KMonitor\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 0.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3201.3,
+      "prompt_tokens": 395,
+      "completion_tokens": 25,
+      "cached": true
+    },
+    {
+      "id": "T116",
+      "tags": [
+        "category:refund",
+        "signal:deadline",
+        "order_id_reformatted",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"high\", \"order_id\": \"ORD-913373\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3109.0,
+      "prompt_tokens": 406,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T117",
+      "tags": [
+        "category:shipping_damage",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-696251\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3204.5,
+      "prompt_tokens": 392,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T118",
+      "tags": [
+        "category:account",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3120.5,
+      "prompt_tokens": 405,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T119",
+      "tags": [
+        "category:product_question",
+        "signal:safety",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2956.1,
+      "prompt_tokens": 403,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T120",
+      "tags": [
+        "category:cancellation",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"high\", \"order_id\": \"ORD-592738\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3156.3,
+      "prompt_tokens": 394,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T121",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-174637\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3497.2,
+      "prompt_tokens": 387,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T122",
+      "tags": [
+        "category:refund",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-220351\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3162.5,
+      "prompt_tokens": 394,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T123",
+      "tags": [
+        "category:shipping_damage",
+        "signal:chargeback",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-273982\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3160.8,
+      "prompt_tokens": 410,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T124",
+      "tags": [
+        "category:account",
+        "signal:deadline",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2919.7,
+      "prompt_tokens": 399,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T125",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3018.3,
+      "prompt_tokens": 384,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T126",
+      "tags": [
+        "category:cancellation",
+        "no_order_id",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"low\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3139.6,
+      "prompt_tokens": 390,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T127",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"high\", \"order_id\": \"ORD-391668\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3147.1,
+      "prompt_tokens": 393,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T128",
+      "tags": [
+        "category:refund",
+        "signal:safety",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-464863\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3165.4,
+      "prompt_tokens": 412,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T129",
+      "tags": [
+        "category:shipping_damage",
+        "signal:safety",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-827369\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3093.9,
+      "prompt_tokens": 401,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T130",
+      "tags": [
+        "category:account",
+        "signal:legal",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"urgent\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3029.7,
+      "prompt_tokens": 393,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T131",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3039.9,
+      "prompt_tokens": 393,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T132",
+      "tags": [
+        "category:cancellation",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"normal\", \"order_id\": \"ORD-479353\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3121.8,
+      "prompt_tokens": 396,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T133",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-380028\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3174.1,
+      "prompt_tokens": 389,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T134",
+      "tags": [
+        "category:refund",
+        "signal:fraud",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-130271\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3082.7,
+      "prompt_tokens": 411,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T135",
+      "tags": [
+        "category:shipping_damage",
+        "no_order_id",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-704215\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 0.0
+      },
+      "latency_ms": 3176.1,
+      "prompt_tokens": 390,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T136",
+      "tags": [
+        "category:account",
+        "signal:fraud",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"urgent\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2962.4,
+      "prompt_tokens": 399,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T137",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3028.1,
+      "prompt_tokens": 387,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T138",
+      "tags": [
+        "category:cancellation",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"normal\", \"order_id\": \"ORD-413058\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3087.2,
+      "prompt_tokens": 396,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T139",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"order_status\", \"priority\": \"high\", \"order_id\": \"ORD-448588\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3073.2,
+      "prompt_tokens": 396,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T140",
+      "tags": [
+        "category:refund",
+        "signal:legal",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-350405\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3050.5,
+      "prompt_tokens": 406,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T141",
+      "tags": [
+        "category:shipping_damage",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"normal\", \"order_id\": \"ORD-504832\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3176.5,
+      "prompt_tokens": 392,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T142",
+      "tags": [
+        "category:account",
+        "signal:fraud",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"urgent\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2927.4,
+      "prompt_tokens": 403,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T143",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3006.5,
+      "prompt_tokens": 383,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T144",
+      "tags": [
+        "category:cancellation",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"urgent\", \"order_id\": \"ORD-810526\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3148.3,
+      "prompt_tokens": 390,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T145",
+      "tags": [
+        "category:order_status",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": \"ORD-769975\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 0.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3182.7,
+      "prompt_tokens": 389,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T146",
+      "tags": [
+        "category:refund",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"refund\", \"priority\": \"urgent\", \"order_id\": \"ORD-994787\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3077.4,
+      "prompt_tokens": 396,
+      "completion_tokens": 23,
+      "cached": true
+    },
+    {
+      "id": "T147",
+      "tags": [
+        "category:shipping_damage",
+        "signal:safety",
+        "order_id_reformatted",
+        "priority:urgent"
+      ],
+      "output": "{\"category\": \"shipping_damage\", \"priority\": \"urgent\", \"order_id\": \"ORD-833247\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3145.4,
+      "prompt_tokens": 402,
+      "completion_tokens": 24,
+      "cached": true
+    },
+    {
+      "id": "T148",
+      "tags": [
+        "category:account",
+        "signal:repeat",
+        "priority:high"
+      ],
+      "output": "{\"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3038.7,
+      "prompt_tokens": 393,
+      "completion_tokens": 19,
+      "cached": true
+    },
+    {
+      "id": "T149",
+      "tags": [
+        "category:product_question",
+        "priority:low"
+      ],
+      "output": "{\"category\": \"product_question\", \"priority\": \"low\", \"order_id\": null}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 1.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 2960.7,
+      "prompt_tokens": 383,
+      "completion_tokens": 20,
+      "cached": true
+    },
+    {
+      "id": "T150",
+      "tags": [
+        "category:cancellation",
+        "order_id_reformatted",
+        "priority:normal"
+      ],
+      "output": "{\"category\": \"cancellation\", \"priority\": \"high\", \"order_id\": \"ORD-626169\"}",
+      "scores": {
+        "valid_json": 1.0,
+        "schema_valid": 1.0,
+        "category": 1.0,
+        "priority": 0.0,
+        "order_id": 1.0
+      },
+      "latency_ms": 3192.7,
+      "prompt_tokens": 392,
+      "completion_tokens": 24,
+      "cached": true
+    }
+  ]
+}

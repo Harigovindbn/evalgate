@@ -1,0 +1,33 @@
+# Suite: support ticket triage. v1 is the current prompt; v2 is a shorter
+# "cost-saving" rewrite someone wants to ship. Should it pass the gate?
+name: ticket_triage
+dataset: data/tickets.jsonl
+prompt: prompts/v1.txt
+json_mode: true
+provider:
+  type: ollama            # free and local; swap for type: openai to use a hosted model
+  model: llama3.2:3b
+  temperature: 0
+  max_tokens: 120
+  seed: 7
+cache: cache/responses.jsonl   # committed, so CI can replay without a model
+cost:                          # reference price to show what tokens would cost on a hosted API
+  label: "reference price: $0.15 / $0.60 per 1M tokens"
+  input_per_1k: 0.00015
+  output_per_1k: 0.0006
+
+metrics:
+  - {name: valid_json, type: json_valid}
+  - {name: schema_valid, type: json_schema, schema: schema.json}
+  - {name: category, type: field_match, field: category}
+  - {name: priority, type: field_match, field: priority}
+  - {name: order_id, type: field_match, field: order_id, normalize: none}
+
+gate:
+  max_drop: 0.02          # overall drop allowed before we call it a regression (if significant)
+  max_slice_drop: 0.15    # drop allowed inside a slice such as signal:safety
+  min_slice_n: 5
+  min_flips: 3
+  alpha: 0.05
+  max_latency_increase_pct: 50
+  max_tokens_increase_pct: 25

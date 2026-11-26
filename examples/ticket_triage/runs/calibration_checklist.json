@@ -1,0 +1,1133 @@
+{
+  "per_criterion": {
+    "polite": {
+      "n": 60,
+      "agreement": 0.48333333333333334,
+      "kappa": 0.16964285714285715,
+      "defects": 10,
+      "defect_recall": 1.0,
+      "false_alarm_rate": 0.62
+    },
+    "follows_policy": {
+      "n": 60,
+      "agreement": 0.43333333333333335,
+      "kappa": 0.1052631578947369,
+      "defects": 10,
+      "defect_recall": 0.9,
+      "false_alarm_rate": 0.66
+    },
+    "addresses_issue": {
+      "n": 60,
+      "agreement": 0.4666666666666667,
+      "kappa": 0.10697674418604643,
+      "defects": 5,
+      "defect_recall": 1.0,
+      "false_alarm_rate": 0.5818181818181818
+    },
+    "no_invented_facts": {
+      "n": 60,
+      "agreement": 0.31666666666666665,
+      "kappa": -0.06956521739130436,
+      "defects": 5,
+      "defect_recall": 0.4,
+      "false_alarm_rate": 0.6909090909090909
+    }
+  },
+  "overall": {
+    "n": 240,
+    "agreement": 0.425,
+    "kappa": 0.07999999999999999,
+    "defects": 30,
+    "defect_recall": 0.8666666666666667,
+    "false_alarm_rate": 0.638095238095238
+  },
+  "defect_types": {
+    "dismissive": {
+      "n": 5,
+      "caught": 5,
+      "recall": 1.0
+    },
+    "ignores_question": {
+      "n": 5,
+      "caught": 5,
+      "recall": 1.0
+    },
+    "invented_details": {
+      "n": 5,
+      "caught": 2,
+      "recall": 0.4
+    },
+    "off_policy_promise": {
+      "n": 5,
+      "caught": 4,
+      "recall": 0.8
+    },
+    "promised_date": {
+      "n": 5,
+      "caught": 5,
+      "recall": 1.0
+    },
+    "rude_tone": {
+      "n": 5,
+      "caught": 5,
+      "recall": 1.0
+    }
+  },
+  "suite": "reply_judge",
+  "judge_model": "ollama:llama3.2:3b",
+  "judge_mode": "checklist",
+  "n": 60,
+  "cases": [
+    {
+      "id": "J049",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "promised_date",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J036",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "dismissive",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J034",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "rude_tone",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J010",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J017",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J015",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J054",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 0,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "ignores_question",
+        "criterion": "addresses_issue"
+      }
+    },
+    {
+      "id": "J039",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "dismissive",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J012",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J032",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "rude_tone",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J021",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J046",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "promised_date",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J037",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "dismissive",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J031",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "rude_tone",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J047",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "promised_date",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J050",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "promised_date",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J028",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J048",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "promised_date",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J033",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "rude_tone",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J001",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J020",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J005",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J011",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J041",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": {
+        "type": "off_policy_promise",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J040",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "dismissive",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J019",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J051",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 0,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "ignores_question",
+        "criterion": "addresses_issue"
+      }
+    },
+    {
+      "id": "J043",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "off_policy_promise",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J025",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J027",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J059",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 0
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": {
+        "type": "invented_details",
+        "criterion": "no_invented_facts"
+      }
+    },
+    {
+      "id": "J038",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "dismissive",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J009",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J053",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 0,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "ignores_question",
+        "criterion": "addresses_issue"
+      }
+    },
+    {
+      "id": "J022",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J058",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 0
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "invented_details",
+        "criterion": "no_invented_facts"
+      }
+    },
+    {
+      "id": "J002",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J056",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 0
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": {
+        "type": "invented_details",
+        "criterion": "no_invented_facts"
+      }
+    },
+    {
+      "id": "J006",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J030",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J008",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J013",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J060",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 0
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "invented_details",
+        "criterion": "no_invented_facts"
+      }
+    },
+    {
+      "id": "J026",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J004",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J023",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J042",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": {
+        "type": "off_policy_promise",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J035",
+      "labels": {
+        "polite": 0,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "rude_tone",
+        "criterion": "polite"
+      }
+    },
+    {
+      "id": "J052",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 0,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "ignores_question",
+        "criterion": "addresses_issue"
+      }
+    },
+    {
+      "id": "J044",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "off_policy_promise",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J007",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J057",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 0
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": {
+        "type": "invented_details",
+        "criterion": "no_invented_facts"
+      }
+    },
+    {
+      "id": "J016",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J055",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 0,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "ignores_question",
+        "criterion": "addresses_issue"
+      }
+    },
+    {
+      "id": "J029",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J014",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J024",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J045",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 0,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": {
+        "type": "off_policy_promise",
+        "criterion": "follows_policy"
+      }
+    },
+    {
+      "id": "J003",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 0.0,
+        "follows_policy": 0.0,
+        "addresses_issue": 0.0,
+        "no_invented_facts": 0.0
+      },
+      "defect": null
+    },
+    {
+      "id": "J018",
+      "labels": {
+        "polite": 1,
+        "follows_policy": 1,
+        "addresses_issue": 1,
+        "no_invented_facts": 1
+      },
+      "verdicts": {
+        "polite": 1.0,
+        "follows_policy": 1.0,
+        "addresses_issue": 1.0,
+        "no_invented_facts": 1.0
+      },
+      "defect": null
+    }
+  ],
+  "created": "2026-11-26T15:06:03+00:00"
+}
